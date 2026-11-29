@@ -77,7 +77,7 @@ public class Food : MonoBehaviour
         if (other.tag == "Player")
         {
             OnFoodNeeded();
-            GameManagerScript.Instance.FoodScore();
+            GameManagerScript.Instance.FoodScoreCPS();
             snakeScript.survival_counter = 0;
             snakeScript.Grow(snakeScript.body_parts[snakeScript.body_parts.Count - 1].transform.position);
         }

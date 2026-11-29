@@ -7,8 +7,7 @@ public class Snake : MonoBehaviour
 
 public Vector2 current_direction {get ; private set; } = Vector2.up;
 private Vector2 pending_direction = Vector2.up;
-public float cps_count;
-private float move_interval => 1f / cps_count;
+private float move_interval => 1f / GameManagerScript.Instance.true_cps;
 private float moveTimer;
 public List<GameObject> body_parts {get; private set; }
 private List<bool> is_corner;
@@ -23,7 +22,6 @@ private bool death_triggered = false;
 // Startup
 private void Awake()
     {
-        cps_count = 1;
         body_parts = new List<GameObject>();
         is_corner = new List<bool>();
         dir_array = new List<Vector2>();

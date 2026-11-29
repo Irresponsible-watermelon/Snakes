@@ -683,7 +683,7 @@ def difficulty_handler(difficulty_in):
         cps_inc = 0.025
     elif rnd_diff == 4:
         base_cps = 1.5
-        cps_inc = 0.4
+        cps_inc = 0.04
     elif rnd_diff == 5:
         base_cps = 2
         cps_inc = 0.05
