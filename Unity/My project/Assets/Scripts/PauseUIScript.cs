@@ -79,7 +79,7 @@ private void Awake()
     private void OnRestartClicked()
     {
         DataManagerScript.Instance.cause_of_death = DataManagerScript.autopsy.RESTART;
-        // Trigger death routine
+        GameManagerScript.Instance.OnDeath();
     }
     private void OnQuitClicked()
     {

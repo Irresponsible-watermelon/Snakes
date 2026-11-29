@@ -22,7 +22,8 @@ private void Awake()
 }
 private void Update()
     {
-        key_inputs();
+        if (!is_options)
+            key_inputs();
     }
     public void SurvivalScore()
     {
@@ -63,10 +64,12 @@ private void Update()
             else ClosePauseMenu();
         }
     }
-    private void OnDeath()
+    public void OnDeath()
     {
         DataManagerScript.Instance.last_game_score = score;
         ClosePauseMenu();
-        is_dying_finished = true;
+        SceneManager.LoadSceneAsync("Death", LoadSceneMode.Additive);
+        this.enabled = false;
+
     }
 }

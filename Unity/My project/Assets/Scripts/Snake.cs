@@ -19,6 +19,7 @@ private List<Vector2> dir_array;
 public int survival_counter = 0;
 public bool has_collided = false;
 public bool has_initialised = false;
+private bool death_triggered = false;
 // Startup
 private void Start()
     {
@@ -47,6 +48,12 @@ private void Update()
         Move();
         moveTimer -= move_interval;
     }}
+    else if (has_collided && death_triggered == false)
+        {
+            death_triggered = true;
+            GameManagerScript.Instance.OnDeath();
+        }
+    
 }
 
 private void DirectionSet()
