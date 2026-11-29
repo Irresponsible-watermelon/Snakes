@@ -12,10 +12,12 @@ public class Food : MonoBehaviour
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created    
     
-    private IEnumerator Start()
+    private void Awake()
     {
         snakeScript = snake.GetComponent<Snake>();
-            
+    }
+    private IEnumerator Start()
+    {       
         while (!snakeScript.has_initialised)
             yield return null;
         

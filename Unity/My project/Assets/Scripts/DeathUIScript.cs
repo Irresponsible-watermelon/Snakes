@@ -46,24 +46,12 @@ public class DeathUIScript : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(WaitForDeathFinish());
-    }
-
-    private IEnumerator WaitForDeathFinish()
-    {
-       // wait until dying finished
-        while (!GameManagerScript.Instance.is_dying_finished)
-        {
-            yield return null;
-        }
-
         // startup routine
         panel_renderer = GetComponent<PanelRenderer>();
 
-        if (panel_renderer == null ) yield break;
+        if (panel_renderer == null ) return;
 
         panel_renderer.RegisterUIReloadCallback(OnUIReload);
-
     }
 
     void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
@@ -139,13 +127,23 @@ public class DeathUIScript : MonoBehaviour
 
     void SetScores()
     {
-
         DataManagerScript.Instance.ordered_scores.Add(DataManagerScript.Instance.last_game_score);
         DataManagerScript.Instance.ordered_scores.Sort();
-        if (DataManagerScript.Instance.ordered_scores[DataManagerScript.Instance.ordered_scores.Count - 1] == DataManagerScript.Instance.last_game_score && DataManagerScript.Instance.ordered_scores[DataManagerScript.Instance.ordered_scores.Count - 2] != DataManagerScript.Instance.last_game_score)
+        if (DataManagerScript.Instance.ordered_scores[^1] == DataManagerScript.Instance.last_game_score)
         {
+            if (DataManagerScript.Instance.ordered_scores.Count != 1)
+            {
+                if (DataManagerScript.Instance.ordered_scores[^2] != DataManagerScript.Instance.last_game_score)
+                {
+                    hs_notif_label.SetEnabled(true);
+                    hs_notif_label.visible = true; 
+                }
+            }
+            else if (DataManagerScript.Instance.ordered_scores.Count == 1)
+            {
             hs_notif_label.SetEnabled(true);
-            hs_notif_label.visible = true;            
+            hs_notif_label.visible = true;                 
+            }
         }
 
         high_score_label.text = $"High Score: {DataManagerScript.Instance.ordered_scores[DataManagerScript.Instance.ordered_scores.Count - 1]}";

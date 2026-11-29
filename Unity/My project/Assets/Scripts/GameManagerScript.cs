@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using Unity.VisualScripting;
 
 public class GameManagerScript : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class GameManagerScript : MonoBehaviour
         SceneManager.GetSceneByName("Pause").isLoaded;
     public bool is_options =>
         SceneManager.GetSceneByName("Options").isLoaded;
+    public bool is_dying_started = false;
     public bool is_dying_finished = false;
 private void Awake()
 {
@@ -34,9 +36,9 @@ private void Update()
     {
         score += Mathf.RoundToInt(Mathf.Max(100, (difficulty * 2) + (true_cps * 50) ));
     }
-    private void DeathSCore()
+    private void DeathScore()
     {
-        
+        score += (int)(true_cps * 300);
     }
     public void OpenPauseMenu()
     {
@@ -66,9 +68,12 @@ private void Update()
     }
     public void OnDeath()
     {
+        is_dying_started = true;
+        DeathScore();
         DataManagerScript.Instance.last_game_score = score;
         ClosePauseMenu();
         SceneManager.LoadSceneAsync("Death", LoadSceneMode.Additive);
+        is_dying_finished = true;
         this.enabled = false;
 
     }

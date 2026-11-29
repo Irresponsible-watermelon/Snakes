@@ -21,12 +21,16 @@ public bool has_collided = false;
 public bool has_initialised = false;
 private bool death_triggered = false;
 // Startup
-private void Start()
+private void Awake()
     {
         cps_count = 1;
         body_parts = new List<GameObject>();
         is_corner = new List<bool>();
         dir_array = new List<Vector2>();
+    }
+private void Start()
+    {
+
         body_parts.Add(this.gameObject);
         is_corner.Add(false);
         dir_array.Add(Vector2.up);
@@ -40,7 +44,7 @@ private void Update()
     DirectionSet();
     
 
-    if (!has_collided && !GameManagerScript.Instance.is_paused)
+    if (!has_collided && !GameManagerScript.Instance.is_paused && !GameManagerScript.Instance.is_dying_started)
     {
     moveTimer += Time.deltaTime;
     if (moveTimer >= move_interval)
@@ -48,6 +52,7 @@ private void Update()
         Move();
         moveTimer -= move_interval;
     }}
+    else if (GameManagerScript.Instance.is_dying_started) death_triggered = true;
     else if (has_collided && death_triggered == false)
         {
             death_triggered = true;
