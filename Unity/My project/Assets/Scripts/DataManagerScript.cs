@@ -17,7 +17,8 @@ public class DataManagerScript : MonoBehaviour
     public int zoom = 10;
     public int grid_size = 14;
     // Scores ordered ascending
-    public List<int> ordered_scores {get; private set; }
+    public List<int> ordered_scores;
+    public int last_game_score;
     public autopsy cause_of_death;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()

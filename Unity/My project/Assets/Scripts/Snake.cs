@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
-using Unity.VisualScripting;
 
 public class Snake : MonoBehaviour
 {
@@ -49,10 +48,6 @@ private void Update()
         moveTimer -= move_interval;
     }}
 }
-
-// Frame loop
-private void FixedUpdate()
-{}
 
 private void DirectionSet()
 {   

@@ -13,6 +13,7 @@ public class GameManagerScript : MonoBehaviour
         SceneManager.GetSceneByName("Pause").isLoaded;
     public bool is_options =>
         SceneManager.GetSceneByName("Options").isLoaded;
+    public bool is_dying_finished = false;
 private void Awake()
 {
     Debug.Log("START BEGIN");
@@ -32,6 +33,10 @@ private void Update()
     {
         score += Mathf.RoundToInt(Mathf.Max(100, (difficulty * 2) + (true_cps * 50) ));
     }
+    private void DeathSCore()
+    {
+        
+    }
     public void OpenPauseMenu()
     {
         if (is_paused) return;
@@ -40,7 +45,11 @@ private void Update()
     public void ClosePauseMenu()
     {
         if (!is_paused) return;
-        else SceneManager.UnloadSceneAsync("Pause");
+        else 
+        {
+            SceneManager.UnloadSceneAsync("Pause");
+            if (is_options) SceneManager.UnloadSceneAsync("Options");
+        }
     }
     private void key_inputs()
     {
@@ -53,5 +62,11 @@ private void Update()
             if (!is_paused ) OpenPauseMenu();
             else ClosePauseMenu();
         }
+    }
+    private void OnDeath()
+    {
+        DataManagerScript.Instance.last_game_score = score;
+        ClosePauseMenu();
+        is_dying_finished = true;
     }
 }
