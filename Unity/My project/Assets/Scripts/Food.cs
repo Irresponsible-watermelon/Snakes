@@ -8,14 +8,13 @@ public class Food : MonoBehaviour
     [SerializeField] private GameObject snake;
     private int box_size;
     public UnityEngine.Vector3 food_pos;
-    private int saved_grid_size;
+    private Snake snakeScript;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created    
     
     private IEnumerator Start()
     {
-        Snake snakeScript = snake.GetComponent<Snake>();
-        saved_grid_size = DataManagerScript.Instance.grid_size;
+        snakeScript = snake.GetComponent<Snake>();
             
         while (!snakeScript.has_initialised)
             yield return null;
@@ -23,18 +22,9 @@ public class Food : MonoBehaviour
         box_size = (int)edge.GetComponent<BoxCollider2D>().size.x;
         OnFoodNeeded();
     }
-    private void Update()
-    {
-        if (saved_grid_size != DataManagerScript.Instance.grid_size)
-        {
-            saved_grid_size = DataManagerScript.Instance.grid_size;
-            OnMapAdjusted();
-        }
-
-    }
 
     // Update is called once per frame
-    void OnMapAdjusted()
+    public void OnMapAdjusted()
     {
         box_size = (int)edge.GetComponent<BoxCollider2D>().size.x;
         if (IsFoodConflict(food_pos))
@@ -70,9 +60,9 @@ public class Food : MonoBehaviour
         {
             return true; // Food is outside the box
         }
-        for (int i = 0; i < snake.GetComponent<Snake>().body_parts.Count; i++)
+        for (int i = 0; i < snakeScript.body_parts.Count; i++)
         {
-            if (snake.GetComponent<Snake>().body_parts[i].transform.position == pos)
+            if (snakeScript.body_parts[i].transform.position == pos)
             {
                 return true; // Food is in snake body
             }
@@ -86,8 +76,8 @@ public class Food : MonoBehaviour
         {
             OnFoodNeeded();
             GameManagerScript.Instance.FoodScore();
-            snake.GetComponent<Snake>().survival_counter = 0;
-            snake.GetComponent<Snake>().Grow(snake.GetComponent<Snake>().body_parts[snake.GetComponent<Snake>().body_parts.Count - 1].transform.position);
+            snakeScript.survival_counter = 0;
+            snakeScript.Grow(snakeScript.body_parts[snakeScript.body_parts.Count - 1].transform.position);
         }
         else return;
     }

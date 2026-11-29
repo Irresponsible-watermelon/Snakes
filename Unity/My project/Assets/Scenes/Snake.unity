@@ -1092,6 +1092,7 @@ MonoBehaviour:
   TopWall: {fileID: 982786345}
   BottomWall: {fileID: 339487471}
   SnakeObject: {fileID: 798627275}
+  Food: {fileID: 84703288}
 --- !u!1 &1242972262
 GameObject:
   m_ObjectHideFlags: 0
