@@ -151,7 +151,6 @@ public class OptionsUIScript : MonoBehaviour
             {   
                 grid_size = grid_in;
                 grid_input.SetValueWithoutNotify(grid_size);
-                GridZoomSync(grid_size, true);
             }
             else
             {
@@ -161,6 +160,7 @@ public class OptionsUIScript : MonoBehaviour
             }
         }
         else grid_size = grid_in;
+        GridZoomSync(grid_size, true);
 
     }
     void OnZoomChanged(ChangeEvent<int> eventData)
@@ -224,11 +224,8 @@ public class OptionsUIScript : MonoBehaviour
             float x = snake_script.body_parts[i].transform.position.x;
             float y = snake_script.body_parts[i].transform.position.y;
 
-            if (x < min || x > max || y < min || y < max)
-            {
-                print($"Grid_size {grid_in} rejected by body part {i} at ({x}, {y}), with bounds set to min {min} and max {max}");
+            if (x < min || x > max || y < min || y > max)
                 return false;
-            }
         }
         return true;
     }
