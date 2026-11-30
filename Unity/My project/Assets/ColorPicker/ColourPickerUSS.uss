@@ -1,0 +1,29 @@
+.HexField .unity-base-field__label {
+    border-radius: 5px;
+    background-color: rgba(25, 25, 25, 0.95);
+    color: rgb(255, 255, 255);
+    width: 50px;
+    min-width: 0;
+    -unity-text-align: middle-center;
+    margin: 0;
+    margin-right: 5px;
+}
+
+.HexField .unity-base-field__input {
+    border-radius: 5px;
+    color: black;
+    font-size: 32;
+    padding: 0;
+    padding-left: 5px;
+}
+
+.ColourPickerButton {
+    align-items: stretch;
+    align-self: auto; 
+    font-size: 22px; 
+    border-width: 0px;
+    border-radius: 10px; 
+    background-color: rgb(64, 64, 64); 
+    color: rgb(255, 255, 255);
+    width: 150px;
+}
