@@ -12,7 +12,7 @@
 .HexField .unity-base-field__input {
     border-radius: 5px;
     color: black;
-    font-size: 32;
+    font-size: 32px;
     padding: 0;
     padding-left: 5px;
 }
@@ -26,106 +26,111 @@
     background-color: rgb(64, 64, 64);
     color: rgb(255, 255, 255);
     width: 150px;
-    -unity-font-definition: url("&quot;project://database/Assets/Fonts/OpenDyslexic-Bold.otf?fileID=12800000&amp;guid=bf06dc51a47c6ac44ae3baa461b87afc&amp;type=3#OpenDyslexic-Bold&quot");
+    -unity-font-definition: url("project://database/Assets/ColorPicker/Fonts/OpenDyslexic-Bold.otf?fileID=12800000&guid=d21d55e47e3ea014bb160ebfc649603e&type=3#OpenDyslexic-Bold");
 }
 
 .ButtonContainer {
-    flex-grow: 1; 
-    flex-direction: row; 
-    align-self: stretch; 
-    align-content: stretch; 
-    justify-content: flex-end; 
-    align-items: center; 
-    flex-wrap: nowrap; 
-    max-height: none; 
-    aspect-ratio: auto; 
+    flex-grow: 1;
+    flex-direction: row;
+    align-self: stretch;
+    align-content: stretch;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap;
+    max-height: none;
+    aspect-ratio: auto;
     width: auto;
 }
 
 .HexContainer {
-    flex-grow: 1; 
-    height: 10%; 
-    min-height: 10%; 
+    flex-grow: 1;
+    height: 10%;
+    min-height: 10%;
     max-height: 10%;
 }
 
 .HueElement {
-    flex-grow: 1; 
-    margin-top: 20px; 
-    margin-right: 0; 
-    margin-bottom: 20px; 
-    margin-left: 0; 
+    flex-grow: 1;
+    margin-top: 20px;
+    margin-right: 0;
+    margin-bottom: 20px;
+    margin-left: 0;
     background-color: rgb(255, 255, 255);
     border-radius: 25px;
-    max-width: 20%; 
-    align-items: center; 
-    align-self: auto; 
+    max-width: 20%;
+    align-items: center;
+    align-self: auto;
     align-content: auto;
 }
 
-.HueElement .HueCursor{
-    flex-grow: 1; 
-    width: 110%; 
-    height: 10%; 
-    max-height: 10%; 
+.HueElement .HueCursor {
+    flex-grow: 1;
+    width: 110%;
+    height: 10%;
+    max-height: 10%;
     border-color: rgb(64, 64, 64);
-    border-width: 7px; 
+    border-width: 7px;
     border-radius: 25px;
+}
 
-}
 .SVElement {
-    flex-grow: 1; 
-    width: 70%; 
-    max-width: 70%; 
-    min-width: auto; 
-    margin-top: 25px; 
-    margin-right: 25px; 
-    margin-bottom: 25px; 
-    margin-left: 0; 
-    background-color: rgb(255, 255, 255); 
+    flex-grow: 1;
+    width: 70%;
+    max-width: 70%;
+    min-width: auto;
+    margin-top: 25px;
+    margin-right: 25px;
+    margin-bottom: 25px;
+    margin-left: 0;
+    background-color: rgb(255, 255, 255);
 }
-.SVElement .SVCursor{
-    flex-grow: 1; position: absolute; 
-    border-color: rgb(64, 64, 64); 
-    border-radius: 50px; 
-    border-width: 4px; 
-    width: 40px; 
-    height: 40px; 
-    aspect-ratio: 1; 
-    top: 176px; 
+
+.SVElement .SVCursor {
+    flex-grow: 1;
+    position: absolute;
+    border-color: rgb(64, 64, 64);
+    border-radius: 50px;
+    border-width: 4px;
+    width: 40px;
+    height: 40px;
+    aspect-ratio: 1;
+    top: 176px;
     left: 247px;
 }
+
 .SelectorsContainer {
-    flex-grow: 1; 
-    max-height: 60%; 
-    margin: 0px;
-    margin-top: 30px; 
-    border-color: rgba(48, 48, 48, 0); 
-    border-width: 5px; 
-    flex-direction: row; 
-    align-content: auto; 
-    align-items: stretch; 
-    justify-content: center; 
-    height: 60%; 
+    flex-grow: 1;
+    max-height: 60%;
+    margin: 0;
+    margin-top: 30px;
+    border-color: rgba(48, 48, 48, 0);
+    border-width: 5px;
+    flex-direction: row;
+    align-content: auto;
+    align-items: stretch;
+    justify-content: center;
+    height: 60%;
     min-height: 60%;
 }
 
 .ColourRect {
-    flex-grow: 1; 
-    background-color: rgb(16, 37, 124); 
-    height: 10%; 
-    max-height: 10%; 
+    flex-grow: 1;
+    background-color: rgb(16, 37, 124);
+    height: 10%;
+    max-height: 10%;
     border-radius: 25px;
 }
 
 .Container {
-    flex-grow: 1; 
-    border-width: 0; 
+    flex-grow: 1;
+    border-width: 0;
     margin: 25px;
 }
 
 .Background {
-    flex-grow: 1; 
-    background-color: rgba(38, 38, 38, 0.953); 
+    flex-grow: 1;
+    background-color: rgba(38, 38, 38, 0.953);
     border-radius: 50px;
 }
+
+
