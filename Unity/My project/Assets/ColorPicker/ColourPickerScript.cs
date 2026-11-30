@@ -1,4 +1,3 @@
-using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -86,7 +85,6 @@ public class ColorPickerScript : MonoBehaviour
     hue_texture = new Texture2D(
         (int)hue_vect.x, (int)hue_vect.y,
         textureFormat: TextureFormat.RGBA32,
-        false,
-    );
+        false);
     }
 }
