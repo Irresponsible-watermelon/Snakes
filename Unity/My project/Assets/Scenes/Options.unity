@@ -141,7 +141,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4698394448075063100, guid: 7b17f346b9f34d349a276f909feb428d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4698394448075063100, guid: 7b17f346b9f34d349a276f909feb428d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -286,5 +286,5 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1931523127}
   - {fileID: 1670799470}
+  - {fileID: 1931523127}

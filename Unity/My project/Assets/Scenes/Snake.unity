@@ -743,7 +743,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e8550e0205d4ae45ae1fabc7507e7d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Snake
-  cps_count: 1
   body_part_prefab: {fileID: 7362264833443932278, guid: b2ae13898d158b44c84ffb8edff91190, type: 3}
   map_box: {fileID: 1099407014}
   survival_counter: 0
@@ -1029,6 +1028,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d9cdf51c5b8edf4394b6031461a3a5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerScript
+  is_dying_started: 0
+  is_dying_finished: 0
 --- !u!1 &1650069702
 GameObject:
   m_ObjectHideFlags: 0
