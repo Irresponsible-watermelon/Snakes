@@ -35,6 +35,9 @@ public class ColorPickerScript : MonoBehaviour
     public System.Action<Color, colourTarget> ColourAction;
     private Vector2 sv_vect;
     private Vector2 hue_vect;
+    private int hue_func_height => Mathf.FloorToInt(hue_vect.y - hue_cursor_vect.y);
+    private int hue_height => (int)hue_vect.y;
+    private int hue_pad_height => (int)hue_cursor_vect.y / 2;
     private Vector2 sv_cursor_vect;
     private Vector2 hue_cursor_vect;
     private Texture2D sv_texture;
@@ -50,6 +53,8 @@ public class ColorPickerScript : MonoBehaviour
         if (panel_renderer == null ) return;
 
         panel_renderer.RegisterUIReloadCallback(OnUIReload);
+
+        CloseColourPicker();
     }
 
     void OnDestroy()
@@ -66,6 +71,16 @@ public class ColorPickerScript : MonoBehaviour
         if (hue_texture != null) Destroy(hue_texture);
     }
 
+    public void OpenColourPicker(Color initial_colour, colourTarget target)
+    {   
+        gameObject.SetActive(true);
+        ColourInitialise(initial_colour, target);
+        print("Open Colour Picker called");
+    }
+    public void CloseColourPicker()
+    {
+        gameObject.SetActive(false);
+    }
     void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
     {
         if (ui_version == version) return;
@@ -108,7 +123,7 @@ public class ColorPickerScript : MonoBehaviour
         hue_cursor = root.Q<VisualElement>("HueCursor");
         hex_field = root.Q<TextField>("HexField");
         apply_button = root.Q<Button>("ApplyButton");
-        cancel_button = root.Q<Button>("CancelButtonS");
+        cancel_button = root.Q<Button>("CancelButton");
         if (colour_pre_rect == null || SV_area == null || SV_cursor == null || hue_area == null || hue_cursor == null || hex_field == null || apply_button == null || cancel_button == null)
             return false;
         else return true;
@@ -165,7 +180,7 @@ public class ColorPickerScript : MonoBehaviour
         sv_cursor_vect = SV_cursor.layout.size;
         hue_cursor_vect = hue_cursor.layout.size;
 
-        if (sv_vect.x <= 1f || sv_vect.y <= 1f || hue_vect.x <= 1f || hue_vect.y <= 1f || sv_cursor_vect.x <= 1f || sv_cursor_vect.y <= 1f || hue_cursor_vect.x <= 1f || hue_cursor_vect.y <= 1f)
+        if (!HasUsableDimension(sv_vect.x) || !HasUsableDimension(sv_vect.y) || !HasUsableDimension(hue_vect.x) || !HasUsableDimension(hue_vect.y) || !HasUsableDimension(sv_cursor_vect.x) || !HasUsableDimension(sv_cursor_vect.y) || !HasUsableDimension(hue_cursor_vect.x) || !HasUsableDimension(hue_cursor_vect.y))
             return false;
         else return true;
     }
@@ -178,6 +193,12 @@ public class ColorPickerScript : MonoBehaviour
             FinishUIReload();   
         }
     }
+    private static bool HasUsableDimension(float size)
+{
+    return !float.IsNaN(size)
+        && !float.IsInfinity(size)
+        && Mathf.FloorToInt(size) > 1;
+}
     public void ColourInitialise(Color initial_colour, colourTarget target)
     {
         new_color = prev_colour = initial_colour;
@@ -188,48 +209,75 @@ public class ColorPickerScript : MonoBehaviour
         if (is_ui_ready) SetColourPrev();
     }
     private void MakeHueTex()
-    {
+    {   
         if (hue_texture != null) Destroy(hue_texture);
-        
+        int height = hue_height;
+
+        int func_height = hue_func_height;
+        int pad_height = hue_pad_height;
+
         hue_texture = new Texture2D(
-            1, (int)hue_vect.y,
+            1, height,
             textureFormat: TextureFormat.RGBA32,
             false);
 
         hue_texture.wrapMode = TextureWrapMode.Clamp;
 
-        Color[] pixels = new Color[(int)hue_vect.y];
+        Color[] func_pixels = new Color[func_height];
 
-        for (int i = 0; i < hue_vect.y; i++)
+        for (int i = 0; i < func_height; i++)
         {
-            float h = i / (hue_vect.y - 1f);
+            float h = 1f - ((float)i / (func_height - 1f));
 
-            pixels[i] = Color.HSVToRGB(h, 1f, 1f);
+            func_pixels[i] = Color.HSVToRGB(h, 1f, 1f);
         }
-        hue_texture.SetPixels(pixels);
+        Color[] disp_pixels = new Color[height];
+
+        for (int i = 0; i < height; i++)
+        {   
+            int func_index = i - pad_height;
+            if (func_index < 0)
+            {
+                disp_pixels[i] = func_pixels[0];
+            }
+            else if (func_index >= func_height)
+            {
+                disp_pixels[i] = func_pixels[^1];
+            }
+            else
+            {
+                disp_pixels[i] = func_pixels[func_index];
+            }
+        }
+        
+        
+        hue_texture.SetPixels(disp_pixels);
         hue_texture.Apply();
     }
 
     private void MakeSVTex()
-    {
+    {   
         if (sv_texture != null) Destroy(sv_texture);
+        int width = Mathf.FloorToInt(sv_vect.x);
+        int height = Mathf.FloorToInt(sv_vect.y);
+        
         sv_texture = new Texture2D(
-            (int)sv_vect.x, (int)sv_vect.y, 
-            textureFormat: TextureFormat.RGBA32, 
+            width, height,
+            textureFormat: TextureFormat.RGBA32,
             false);
     
         sv_texture.wrapMode = TextureWrapMode.Clamp;
 
-        Color[] pixels = new Color[(int)(sv_vect.x * sv_vect.y)];
+        Color[] pixels = new Color[width * height];
 
-        for (int y = 0; y < sv_vect.y; y++)
+        for (int y = 0; y < height; y++)
         {
-            for (int x = 0; x < sv_vect.x; x++)
+            for (int x = 0; x < width; x++)
             {
-                float s = x / (sv_vect.x - 1);
-                float v = 1f - (y / (sv_vect.y - 1));
-            
-                pixels[(y * (int)sv_vect.x) + x ] = Color.HSVToRGB(hue, s, v);
+                float s = (float)x / (width - 1f);
+                float v = (float)y / (height - 1f);
+
+                pixels[(y * width) + x ] = Color.HSVToRGB(hue, s, v);
             }
         }
 
@@ -245,23 +293,24 @@ public class ColorPickerScript : MonoBehaviour
         float SV_x = saturation * sv_vect.x;
         float SV_y = (1f - value) * sv_vect.y;
 
-        float hue_y = hue * hue_vect.y;
+        float hue_y = hue * hue_func_height;
 
         SV_cursor.style.left = SV_x - (sv_cursor_vect.x / 2f);
         SV_cursor.style.top = SV_y - (sv_cursor_vect.y / 2f); 
 
-        hue_cursor.style.top = hue_y - (hue_cursor_vect.y / 2f);
+        hue_cursor.style.top = hue_y;
 
     }
     // Button handlers
     private void OnApply()
     {
         ApplyColour();
-        
+        CloseColourPicker();        
     }
     private void OnCancel()
     {
         ColourAction?.Invoke(prev_colour, colour_target);
+        CloseColourPicker();
         print("Selected colour: " + prev_colour);
     }
     //input handlers
@@ -305,8 +354,13 @@ public class ColorPickerScript : MonoBehaviour
 
     }
     private void HueUpdate(Vector2 pos)
-    {
-        hue = Mathf.Clamp01(pos.y / hue_vect.y);
+    {   
+        float func_pos = Mathf.Clamp(
+            pos.y - hue_pad_height, 
+            0f,
+            hue_func_height
+        );
+        hue = func_pos / hue_func_height;
 
         MakeSVTex();
         SV_area.style.backgroundImage = new StyleBackground(sv_texture);
@@ -319,7 +373,7 @@ public class ColorPickerScript : MonoBehaviour
         float y = Mathf.Clamp01(pos.y / sv_vect.y);
 
         saturation = x;
-        value = 1f - y;
+        value = 1f -y;
         
         SetColourPrev();
 

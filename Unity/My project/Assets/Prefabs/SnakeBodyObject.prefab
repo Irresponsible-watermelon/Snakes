@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7467601662911828415}
   - component: {fileID: 1684906904235156414}
   m_Layer: 0
-  m_Name: BodyObject
+  m_Name: SnakeBodyObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

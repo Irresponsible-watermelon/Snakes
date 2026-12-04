@@ -7,11 +7,14 @@ using Unity.VisualScripting;
 public class OptionsUIScript : MonoBehaviour
 {
     private PanelRenderer panel_renderer;
+
+    [SerializeField] private ColorPickerScript colour_picker;
     private int ui_version = -1;
     private DataManagerScript singleton;
     private Snake snake_script;
     private Button close_button;
     private Button apply_button;
+    private Button colour_test_button;
     private SliderInt difficulty_slider;
     private SliderInt grid_input;
     private SliderInt zoom_input;
@@ -38,6 +41,13 @@ public class OptionsUIScript : MonoBehaviour
         if (panel_renderer == null) return;
 
         panel_renderer.RegisterUIReloadCallback(OnUIReload);
+
+        colour_picker = FindAnyObjectByType<ColorPickerScript>();
+
+        if (colour_picker != null)
+        {
+            colour_picker.ColourAction += OnColourInvoked;
+        }
     }
 
     void OnDestroy()
@@ -58,6 +68,7 @@ public class OptionsUIScript : MonoBehaviour
         CloseReload(root);
         ApplyReload(root);
         AlertReload(root);
+        ColourTestReload(root);
 
         if (grid_alert != null) AlertButtonReload();
     }
@@ -111,6 +122,11 @@ public class OptionsUIScript : MonoBehaviour
         grid_input.value = grid_size;
         grid_input.RegisterValueChangedCallback(OnGridSizeChanged);
         
+    }
+    void ColourTestReload(VisualElement root)
+    {
+        colour_test_button = root.Q<Button>("ColourTestButton");
+        colour_test_button.clicked += OnColourTestPressed;
     }
     void GridAlertAccept()
     {
@@ -171,6 +187,15 @@ public class OptionsUIScript : MonoBehaviour
     void OnApplyPressed()
     {
         PushSettings();
+    }
+    void OnColourTestPressed()
+    {
+        colour_picker.OpenColourPicker(Color.blue, ColorPickerScript.colourTarget.BODY_FILL);
+        print("Colour Test button pressed");
+    }
+    void OnColourInvoked(Color colour, ColorPickerScript.colourTarget target)
+    {
+        print("Colour Invoked: " + colour);
     }
     // Other Functions
     void PushSettings()
