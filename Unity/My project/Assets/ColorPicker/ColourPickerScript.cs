@@ -8,6 +8,7 @@ public class ColorPickerScript : MonoBehaviour
     {
         BACKGROUND,
         GAME_BORDER,
+        FOOD_FILL,
         HEAD_BORDER,
         HEAD_FILL,
         BODY_BORDER,
