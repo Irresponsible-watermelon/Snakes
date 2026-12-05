@@ -26,6 +26,7 @@ public class OptionsUIScript : MonoBehaviour
     private UnityEngine.UIElements.Button body_outline_button;
     private UnityEngine.UIElements.Button head_fill_button;
     private UnityEngine.UIElements.Button head_outline_button;
+    private UnityEngine.UIElements.Button food_select_button;
     private UnityEngine.UIElements.SliderInt difficulty_slider;
     private UnityEngine.UIElements.SliderInt grid_input;
     private UnityEngine.UIElements.SliderInt zoom_input;
@@ -33,6 +34,7 @@ public class OptionsUIScript : MonoBehaviour
     private UnityEngine.UIElements.SliderInt body_slider;
     private UnityEngine.UIElements.HelpBox grid_alert;
     private UnityEngine.UIElements.Button alert_button;
+    private string assets_dir;
     public int difficulty;
     public int grid_size;
     public int zoom;
@@ -110,6 +112,7 @@ public class OptionsUIScript : MonoBehaviour
         WallsReload(root);
         FoodSpritedReload(root);
         FoodButtonReload(root);
+        FoodSelectReload(root);
         SnakeSpritedReload(root);
         HeadFillReload(root);
         HeadOutlineReload(root);
@@ -238,6 +241,16 @@ public class OptionsUIScript : MonoBehaviour
         SetButtonColour(food_button, food_colour);
         food_button.clicked += OnFoodButtonClicked;
     }
+    void FoodSelectReload(VisualElement root)
+    {
+        if (food_select_button != null)
+            food_select_button.clicked -= OnFoodSelectClicked;
+        food_select_button = root.Q<UnityEngine.UIElements.Button>("FoodSpriteSelectButton");
+
+        if (food_select_button == null) return;
+
+        food_select_button.clicked += OnFoodSelectClicked;
+    }
     void SnakeSpritedReload(VisualElement root)
     {
         if (body_slider != null)
@@ -321,8 +334,13 @@ public class OptionsUIScript : MonoBehaviour
             else
             {
                 grid_input.SetValueWithoutNotify(grid_size);
-                grid_alert.SetEnabled(true);
-                grid_alert.visible = true;
+                if (grid_alert != null)
+                {
+                    grid_alert.text = "Invalid Grid Size - New grid size must not leave snake outside of grid";
+                    grid_alert.SetEnabled(true);
+                    grid_alert.visible = true;
+                }
+
             }
         }
         else grid_size = grid_in;
@@ -354,6 +372,72 @@ public class OptionsUIScript : MonoBehaviour
     void OnFoodButtonClicked()
     {
         colour_picker.OpenColourPicker(food_colour, ColorPickerScript.colourTarget.FOOD_FILL);
+    }
+    void OnFoodSelectClicked()
+    {   
+        var filters = new[]
+        {
+            new ExtensionFilter("Images", "png", "jpg", "jpeg")
+        };
+
+        var paths = StandaloneFileBrowser.OpenFilePanel(
+            "Choose food image",
+            assets_dir + "/Apple sprites",
+            filters,
+            false);
+
+        Texture2D texture = null;
+        
+        if (paths.Length == 0 || string.IsNullOrEmpty(paths[0]))
+            return;
+
+        try
+        {
+            texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            if (!texture.LoadImage(File.ReadAllBytes(paths[0])))
+            {
+                Destroy(texture);
+                if (grid_alert != null)
+                {
+                    grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
+                    grid_alert.SetEnabled(true);
+                    grid_alert.visible = true;
+                }
+                return;
+            }
+
+            int max_dim = Mathf.Max(texture.width, texture.height);
+            float pixels_per_unit = max_dim / 1;
+
+            singleton.food_sprite_sprite = Sprite.Create(
+                texture,
+                new Rect(0, 0, max_dim, max_dim),
+                new Vector2(0.5f, 0.5f),
+                pixels_per_unit
+            );
+
+            food_script.FoodSpriteRefresh();
+        }
+        catch (IOException)
+        {
+            if (texture != null) Destroy(texture);
+            if (grid_alert != null)
+            {
+                grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
+                grid_alert.SetEnabled(true);
+                grid_alert.visible = true;
+            }
+        }
+        catch (System.UnauthorizedAccessException)
+        {
+            if (texture != null) Destroy(texture);
+            if (grid_alert != null)
+            {
+                grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
+                grid_alert.SetEnabled(true);
+                grid_alert.visible = true;
+            }
+        }
     }
     void OnBodySliderChange(ChangeEvent<int> eventData)
     {
