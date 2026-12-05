@@ -22,12 +22,12 @@ public class DataManagerScript : MonoBehaviour
     public autopsy cause_of_death;
 
     // Colours
-    public Color background_colour = Color.white;
+    public Color background_colour = Color.deepSkyBlue;
     public Color wall_colour = Color.white;
-    public Color food_colour = Color.white;
-    public Color snake_head_fill = Color.white;
+    public Color food_colour = Color.red;
+    public Color snake_head_fill = Color.black;
     public Color snake_head_outline = Color.white;
-    public Color snake_body_fill = Color.white;
+    public Color snake_body_fill = Color.black;
     public Color snake_body_outline = Color.white;
     public bool is_food_sprite;
     public bool is_snake_sprite;

@@ -35,7 +35,7 @@ public class MapEdge : MonoBehaviour
         food_script = Food.GetComponent<Food>();
         saved_grid = grid_size;
         establish(true);
-        
+        RefreshWallColours();
     }
     void Update()
     {

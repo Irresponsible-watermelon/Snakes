@@ -7,6 +7,7 @@ public class GameCameraScript : MonoBehaviour
     void Start()
     {
         camera = GetComponent<Camera>();
+        BackgroundColourRefresh();
     }
 
     // Update is called once per frame

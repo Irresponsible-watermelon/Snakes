@@ -392,7 +392,24 @@ MonoBehaviour:
   difficulty: 3
   zoom: 10
   grid_size: 14
+  ordered_scores: 
+  last_game_score: 0
   cause_of_death: 0
+  background_colour: {r: 0, g: 0.75, b: 1, a: 1}
+  wall_colour: {r: 1, g: 1, b: 1, a: 1}
+  food_colour: {r: 1, g: 0, b: 0, a: 1}
+  snake_head_fill: {r: 1, g: 1, b: 1, a: 1}
+  snake_head_outline: {r: 1, g: 1, b: 1, a: 1}
+  snake_body_fill: {r: 1, g: 1, b: 1, a: 1}
+  snake_body_outline: {r: 1, g: 1, b: 1, a: 1}
+  is_food_sprite: 0
+  is_snake_sprite: 0
+  head_col_sprite: {fileID: 0}
+  body_col_sprite: {fileID: 0}
+  food_col_sprite: {fileID: 0}
+  head_sprite_sprite: {fileID: 0}
+  body_sprite_sprite: {fileID: 0}
+  food_sprite_sprite: {fileID: 0}
 --- !u!4 &1051005201
 Transform:
   m_ObjectHideFlags: 0

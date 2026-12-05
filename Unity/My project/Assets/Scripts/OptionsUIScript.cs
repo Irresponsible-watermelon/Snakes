@@ -3,6 +3,7 @@ using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
 using Unity.AppUI.UI;
 using System.IO;
+using SFB;
 
 public class OptionsUIScript : MonoBehaviour
 {
@@ -197,6 +198,7 @@ public class OptionsUIScript : MonoBehaviour
 
         if (background_button == null) return;
 
+        print($"Singleton: {singleton.background_colour}, Local: {background_colour}");
         SetButtonColour(background_button, background_colour);
         background_button.clicked += OnBackgroundPressed;        
     }
@@ -462,7 +464,7 @@ public class OptionsUIScript : MonoBehaviour
         singleton.food_colour = food_colour;
         singleton.is_snake_sprite = is_snake_sprite;
         singleton.snake_head_fill = snake_head_fill;
-        singleton.snake_head_outline = snake_body_outline;
+        singleton.snake_head_outline = snake_head_outline;
         singleton.snake_body_fill = snake_body_fill;
         singleton.snake_body_outline = snake_body_outline;
 

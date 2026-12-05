@@ -34,6 +34,8 @@ private void Start()
         dir_array.Add(Vector2.up);
         Grow(new Vector3(body_parts[0].transform.position.x, body_parts[0].transform.position.y - 1, 0));
         Grow(new Vector3(body_parts[1].transform.position.x, body_parts[1].transform.position.y - 1, 0));
+        BodyTexRefresh();
+        HeadTexRefresh();
         has_initialised = true;
     }
 // Process loop

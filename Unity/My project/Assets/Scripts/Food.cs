@@ -15,6 +15,7 @@ public class Food : MonoBehaviour
     private void Awake()
     {
         snakeScript = snake.GetComponent<Snake>();
+        FoodSpriteRefresh();
     }
     private IEnumerator Start()
     {       
