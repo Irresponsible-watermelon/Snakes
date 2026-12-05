@@ -139,6 +139,8 @@ public class ColorPickerScript : MonoBehaviour
         SV_area.RegisterCallback<PointerMoveEvent>(OnSVMove);
         SV_area.RegisterCallback<PointerUpEvent>(OnSVUp);
 
+        hex_field.RegisterValueChangedCallback(OnHexFieldChange);
+
         apply_button.clicked += OnApply;
         cancel_button.clicked += OnCancel;
 
@@ -161,6 +163,7 @@ public class ColorPickerScript : MonoBehaviour
     {
         if (hue_area != null) hue_area.UnregisterAllRemovableCallbacks();
         if (SV_area != null) SV_area.UnregisterAllRemovableCallbacks();
+        if (hex_field != null) hex_field.UnregisterAllRemovableCallbacks();
 
         if (apply_button != null) apply_button.clicked -= OnApply;
         if (cancel_button != null) cancel_button.clicked -= OnCancel;
@@ -207,7 +210,13 @@ public class ColorPickerScript : MonoBehaviour
 
         Color.RGBToHSV(initial_colour, out hue, out saturation, out value);
 
-        if (is_ui_ready) SetColourPrev();
+        if (is_ui_ready)
+        {
+          MakeSVTex();
+          SV_area.style.backgroundImage = new StyleBackground(sv_texture);
+          SetColourPrev();
+          hex_field.SetValueWithoutNotify(ColorUtility.ToHtmlStringRGB(initial_colour));  
+        } 
     }
     private void MakeHueTex()
     {   
@@ -301,6 +310,8 @@ public class ColorPickerScript : MonoBehaviour
 
         hue_cursor.style.top = hue_y;
 
+        hex_field.SetValueWithoutNotify(ColorUtility.ToHtmlStringRGB(new_color));
+
     }
     // Button handlers
     private void OnApply()
@@ -353,6 +364,22 @@ public class ColorPickerScript : MonoBehaviour
             SV_area.ReleasePointer(evnt.pointerId);     
         }
 
+    }
+    private void OnHexFieldChange(ChangeEvent<string> EventData)
+    {
+        string hex_in = "#" + EventData.newValue;
+
+        if (ColorUtility.TryParseHtmlString(hex_in, out Color color))
+        {
+            new_color = color;
+            Color.RGBToHSV(color, out hue, out saturation, out value);
+
+            MakeSVTex();
+            SV_area.style.backgroundImage = new StyleBackground(sv_texture);
+            SetColourPrev();
+        }
+        else hex_field.value = ColorUtility.ToHtmlStringRGB(new_color);
+        
     }
     private void HueUpdate(Vector2 pos)
     {   

@@ -229,7 +229,7 @@ public void BodyTexRefresh()
 
         body_part_prefab.GetComponent<SpriteRenderer>().sprite = new_sprite;
 
-        for (int i = 1; i > body_parts.Count; i++)
+        for (int i = 1; i < body_parts.Count; i++)
         {
             body_parts[i].GetComponent<SpriteRenderer>().sprite = new_sprite;
         }

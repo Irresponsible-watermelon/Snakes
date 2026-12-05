@@ -12,7 +12,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="HexContainer" class="HexContainer" style="flex-grow: 1; height: 10%; min-height: 10%; max-height: 10%;">
-                <ui:TextField label="#" placeholder-text="000000" name="HexField" hide-placeholder-on-focus="false" class="HexField" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/OpenDyslexic-Bold.otf?fileID=12800000&amp;guid=bf06dc51a47c6ac44ae3baa461b87afc&amp;type=3#OpenDyslexic-Bold&quot;); letter-spacing: 30px;"/>
+                <ui:TextField label="#" placeholder-text="000000" name="HexField" hide-placeholder-on-focus="false" max-length="6" is-delayed="true" class="HexField" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/OpenDyslexic-Bold.otf?fileID=12800000&amp;guid=bf06dc51a47c6ac44ae3baa461b87afc&amp;type=3#OpenDyslexic-Bold&quot;); letter-spacing: 30px;"/>
             </ui:VisualElement>
             <ui:VisualElement name="ButtonContainer" class="ButtonContainer" style="flex-grow: 1; flex-direction: row; align-self: stretch; align-content: stretch; justify-content: flex-end; align-items: center; flex-wrap: nowrap; max-height: none; aspect-ratio: auto; width: auto;">
                 <ui:Button text="Apply" name="ApplyButton" class="Button ColourPickerButton" style="align-self: auto; align-content: flex-start; justify-content: flex-start; align-items: stretch; -unity-font-definition: url(&quot;project://database/Assets/Fonts/OpenDyslexic-Bold.otf?fileID=12800000&amp;guid=bf06dc51a47c6ac44ae3baa461b87afc&amp;type=3#OpenDyslexic-Bold&quot;);"/>

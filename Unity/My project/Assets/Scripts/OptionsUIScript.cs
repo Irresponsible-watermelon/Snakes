@@ -583,13 +583,13 @@ public class OptionsUIScript : MonoBehaviour
             texture,
             new Rect(0, 0, 1, 1),
             new Vector2(0.5f, 0.5f),
-            1f
+            2f
         );
 
     }
     Sprite CreateSpriteFromColours(Color fill_col, Color border_col)
     {
-        int border_width = 2;
+        int border_width = 4;
         int sprite_size = 50;
 
         Texture2D texture = new Texture2D(
@@ -604,12 +604,12 @@ public class OptionsUIScript : MonoBehaviour
         {
             for (int x = 0; x < sprite_size; x++)
             {
-                if (x <= border_width || x >= (sprite_size - border_width) || y <= border_width || y >= (sprite_size - border_width))
+                if (x < border_width || x >= (sprite_size - border_width) || y < border_width || y >= (sprite_size - border_width))
                 {
-                    pixels[(y * border_width) + x] = border_col;
+                    pixels[(y * sprite_size) + x] = border_col;
                 }
                 else
-                    pixels[(y*border_width) + x] = fill_col;
+                    pixels[(y*sprite_size) + x] = fill_col;
             }
         }
         texture.SetPixels(pixels);
@@ -619,7 +619,7 @@ public class OptionsUIScript : MonoBehaviour
             texture,
             new Rect(0, 0, sprite_size, sprite_size),
             new Vector2(0.5f, 0.5f),
-            50f
+            100f
         );
     }
 }
