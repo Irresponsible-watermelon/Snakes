@@ -1,8 +1,8 @@
-using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
-using Unity.VisualScripting;
+using Unity.AppUI.UI;
+using System.IO;
 
 public class OptionsUIScript : MonoBehaviour
 {
@@ -12,22 +12,26 @@ public class OptionsUIScript : MonoBehaviour
     private int ui_version = -1;
     private DataManagerScript singleton;
     private Snake snake_script;
-    private Button close_button;
-    private Button apply_button;
-    private Button background_button;
-    private Button wall_button;
-    private Button food_button;
-    private Button body_fill_button;
-    private Button body_outline_button;
-    private Button head_fill_button;
-    private Button head_outline_button;
-    private SliderInt difficulty_slider;
-    private SliderInt grid_input;
-    private SliderInt zoom_input;
-    private SliderInt food_slider;
-    private SliderInt body_slider;
-    private HelpBox grid_alert;
-    private Button alert_button;
+    private Food food_script;
+    private GameCameraScript camera_script;
+    private MapEdge wall_script;
+
+    private UnityEngine.UIElements.Button close_button;
+    private UnityEngine.UIElements.Button apply_button;
+    private UnityEngine.UIElements.Button background_button;
+    private UnityEngine.UIElements.Button wall_button;
+    private UnityEngine.UIElements.Button food_button;
+    private UnityEngine.UIElements.Button body_fill_button;
+    private UnityEngine.UIElements.Button body_outline_button;
+    private UnityEngine.UIElements.Button head_fill_button;
+    private UnityEngine.UIElements.Button head_outline_button;
+    private UnityEngine.UIElements.SliderInt difficulty_slider;
+    private UnityEngine.UIElements.SliderInt grid_input;
+    private UnityEngine.UIElements.SliderInt zoom_input;
+    private UnityEngine.UIElements.SliderInt food_slider;
+    private UnityEngine.UIElements.SliderInt body_slider;
+    private UnityEngine.UIElements.HelpBox grid_alert;
+    private UnityEngine.UIElements.Button alert_button;
     public int difficulty;
     public int grid_size;
     public int zoom;
@@ -46,6 +50,8 @@ public class OptionsUIScript : MonoBehaviour
     private bool has_food_changed;
     private bool has_head_changed;
     private bool has_body_changed;
+
+    private bool is_game_loaded => SceneManager.GetSceneByName("Snake").isLoaded;
     // Zoom range: 5 to 40, grid size range 12 to 72
 
     private void Awake()
@@ -54,11 +60,20 @@ public class OptionsUIScript : MonoBehaviour
         PullSettings();
         panel_renderer = GetComponent<PanelRenderer>();
         
-        if (SceneManager.GetSceneByName("Snake").isLoaded)
+        if (is_game_loaded)
             {
                 snake_script = FindAnyObjectByType<Snake>();
+                food_script = FindAnyObjectByType<Food>();
+                camera_script = FindAnyObjectByType<GameCameraScript>();
+                wall_script = FindAnyObjectByType<MapEdge>();
             }
-        else snake_script = null;
+        else
+        {
+            snake_script = null;
+            food_script = null;
+            camera_script = null;
+            wall_script = null;
+        }
 
         if (panel_renderer == null) return;
 
@@ -106,21 +121,21 @@ public class OptionsUIScript : MonoBehaviour
 // Input registerers
     void CloseReload(VisualElement root)
     {
-        close_button = root.Q<Button>("CloseButton");
+        close_button = root.Q<UnityEngine.UIElements.Button>("CloseButton");
         close_button.clicked += OnClosePressed;
     }
     void ApplyReload(VisualElement root)
     {
-        apply_button = root.Q<Button>("ApplyButton");
+        apply_button = root.Q<UnityEngine.UIElements.Button>("ApplyButton");
         apply_button.clicked += OnApplyPressed;
     }
     void AlertReload(VisualElement root)
     {
-        grid_alert = root.Q<HelpBox>("GridAlert");
+        grid_alert = root.Q<UnityEngine.UIElements.HelpBox>("GridAlert");
     }
     void AlertButtonReload()
     {
-        alert_button = grid_alert.Q<Button>();
+        alert_button = grid_alert.Q<UnityEngine.UIElements.Button>();
         alert_button.clicked += GridAlertAccept;
     }
     void DifficultyReload(VisualElement root)
@@ -128,7 +143,7 @@ public class OptionsUIScript : MonoBehaviour
         if (difficulty_slider != null)
             difficulty_slider.UnregisterValueChangedCallback(OnDifficultySliderChanged);
         
-        difficulty_slider = root.Q<SliderInt>("DifficultySliderInt");
+        difficulty_slider = root.Q<UnityEngine.UIElements.SliderInt>("DifficultySliderInt");
 
         if (difficulty_slider == null)
         {
@@ -143,7 +158,7 @@ public class OptionsUIScript : MonoBehaviour
         if (grid_input != null)
             grid_input.UnregisterValueChangedCallback(OnGridSizeChanged);
 
-        grid_input = root.Q<SliderInt>("GridSliderInt");
+        grid_input = root.Q<UnityEngine.UIElements.SliderInt>("GridSliderInt");
 
         if (grid_input == null)
         {
@@ -163,7 +178,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (zoom_input != null)
             zoom_input.UnregisterValueChangedCallback(OnZoomChanged);
-        zoom_input = root.Q<SliderInt>("ZoomSliderInt");
+        zoom_input = root.Q<UnityEngine.UIElements.SliderInt>("ZoomSliderInt");
 
         if (zoom_input == null)
         {
@@ -178,7 +193,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (background_button != null)
             background_button.clicked -= OnBackgroundPressed;
-        background_button = root.Q<Button>("BackgroundColourSelectButton");
+        background_button = root.Q<UnityEngine.UIElements.Button>("BackgroundColourSelectButton");
 
         if (background_button == null) return;
 
@@ -189,7 +204,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (wall_button != null)
             wall_button.clicked -= OnWallPressed;
-        wall_button = root.Q<Button>("MapWallSelectButton");
+        wall_button = root.Q<UnityEngine.UIElements.Button>("MapWallSelectButton");
 
         if (wall_button == null) return;
 
@@ -200,7 +215,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (food_slider != null)
             food_slider.UnregisterValueChangedCallback(OnFoodSliderChange);
-        food_slider = root.Q<SliderInt>("IsFoodSprSliderInt");
+        food_slider = root.Q<UnityEngine.UIElements.SliderInt>("IsFoodSprSliderInt");
 
         if (food_slider == null) return;
 
@@ -214,7 +229,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (food_button != null)
             food_button.clicked -= OnFoodButtonClicked;
-        food_button = root.Q<Button>("FoodColourSelectButton");
+        food_button = root.Q<UnityEngine.UIElements.Button>("FoodColourSelectButton");
 
         if (food_button == null) return;
 
@@ -225,7 +240,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (body_slider != null)
             body_slider.UnregisterValueChangedCallback(OnBodySliderChange);
-        body_slider = root.Q<SliderInt>("IsSnakeSprSliderInt");
+        body_slider = root.Q<UnityEngine.UIElements.SliderInt>("IsSnakeSprSliderInt");
 
         if (body_slider == null) return;
 
@@ -239,7 +254,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (head_fill_button != null)
             head_fill_button.clicked -= OnHeadFillClicked;
-        head_fill_button = root.Q<Button>("HeadFillSelectButton");
+        head_fill_button = root.Q<UnityEngine.UIElements.Button>("HeadFillSelectButton");
 
         if (head_fill_button == null) return;
 
@@ -250,7 +265,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (head_outline_button != null)
             head_outline_button.clicked -= OnHeadOutlineClicked;
-        head_outline_button = root.Q<Button>("HeadOutlineSelectButton");
+        head_outline_button = root.Q<UnityEngine.UIElements.Button>("HeadOutlineSelectButton");
 
         if (head_outline_button == null) return;
 
@@ -261,7 +276,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (body_fill_button != null)
             body_fill_button.clicked -= OnBodyFillClicked;
-        body_fill_button = root.Q<Button>("BodyFillSelectButton");
+        body_fill_button = root.Q<UnityEngine.UIElements.Button>("BodyFillSelectButton");
 
         if (body_fill_button == null) return;
 
@@ -272,7 +287,7 @@ public class OptionsUIScript : MonoBehaviour
     {
         if (body_outline_button != null)
             body_outline_button.clicked -= OnBodyOutlineClicked;
-        body_outline_button = root.Q<Button>("BodyOutlineSelectButton");
+        body_outline_button = root.Q<UnityEngine.UIElements.Button>("BodyOutlineSelectButton");
 
         if (body_outline_button == null) return;
 
@@ -366,7 +381,27 @@ public class OptionsUIScript : MonoBehaviour
 
     void OnApplyPressed()
     {
+        if (has_food_changed)
+        {
+            CreateFoodSpriteFromColor();
+        }
+        if (has_head_changed)
+        {
+            CreateHeadSpriteFromColour();
+        }
+        if (has_body_changed)
+        {
+            CreateBodySpriteFromColour();
+        }
         PushSettings();
+        if (is_game_loaded)
+        {
+            if (has_wall_changed) wall_script.RefreshWallColours();
+            if (has_background_changed) camera_script.BackgroundColourRefresh();
+            if (has_food_changed) food_script.FoodSpriteRefresh();
+            if (has_head_changed) snake_script.HeadTexRefresh();
+            if (has_body_changed) snake_script.BodyTexRefresh();
+        }
     }
 
     // Other functions
@@ -414,6 +449,7 @@ public class OptionsUIScript : MonoBehaviour
             snake_body_outline = colour;
             SetButtonColour(body_outline_button, snake_body_outline);
         }
+        print($"Colour Selected: {colour}, Target: {target}");
     }   
     void PushSettings()
     {
@@ -429,6 +465,8 @@ public class OptionsUIScript : MonoBehaviour
         singleton.snake_head_outline = snake_body_outline;
         singleton.snake_body_fill = snake_body_fill;
         singleton.snake_body_outline = snake_body_outline;
+
+        singleton.PushSaveData();
     }
     void PullSettings()
     {
@@ -516,8 +554,72 @@ public class OptionsUIScript : MonoBehaviour
         }
         return true;
     }
-    void SetButtonColour(Button button, Color color)
+    void SetButtonColour(UnityEngine.UIElements.Button button, Color color)
     {
         button.style.backgroundColor = color;
+    }
+    void CreateBodySpriteFromColour()
+    {
+        singleton.body_col_sprite = CreateSpriteFromColours(snake_body_fill, snake_body_outline);
+    }
+    void CreateHeadSpriteFromColour()
+    {
+        singleton.head_col_sprite = CreateSpriteFromColours(snake_head_fill, snake_head_outline);
+    }
+    void CreateFoodSpriteFromColor()
+    {
+        Texture2D texture = new Texture2D(
+            1, 1, TextureFormat.RGBA32, false
+        );
+        texture.wrapMode = TextureWrapMode.Clamp;
+
+        Color[] pixel = new Color[1];
+        pixel[0] = food_colour;
+
+        texture.SetPixels(pixel);
+        texture.Apply();
+
+        singleton.food_col_sprite = Sprite.Create(
+            texture,
+            new Rect(0, 0, 1, 1),
+            new Vector2(0.5f, 0.5f),
+            1f
+        );
+
+    }
+    Sprite CreateSpriteFromColours(Color fill_col, Color border_col)
+    {
+        int border_width = 2;
+        int sprite_size = 50;
+
+        Texture2D texture = new Texture2D(
+            50, 50, TextureFormat.RGBA32, false
+        );
+
+        texture.wrapMode = TextureWrapMode.Clamp;
+
+        Color[] pixels = new Color[sprite_size * sprite_size];
+
+        for (int y = 0; y < sprite_size; y++)
+        {
+            for (int x = 0; x < sprite_size; x++)
+            {
+                if (x <= border_width || x >= (sprite_size - border_width) || y <= border_width || y >= (sprite_size - border_width))
+                {
+                    pixels[(y * border_width) + x] = border_col;
+                }
+                else
+                    pixels[(y*border_width) + x] = fill_col;
+            }
+        }
+        texture.SetPixels(pixels);
+        texture.Apply();
+
+        return Sprite.Create(
+            texture,
+            new Rect(0, 0, sprite_size, sprite_size),
+            new Vector2(0.5f, 0.5f),
+            50f
+        );
     }
 }

@@ -22,15 +22,28 @@ public class DataManagerScript : MonoBehaviour
     public autopsy cause_of_death;
 
     // Colours
-    public Color background_colour;
-    public Color wall_colour;
-    public Color food_colour;
-    public Color snake_head_fill;
-    public Color snake_head_outline;
-    public Color snake_body_fill;
-    public Color snake_body_outline;
+    public Color background_colour = Color.white;
+    public Color wall_colour = Color.white;
+    public Color food_colour = Color.white;
+    public Color snake_head_fill = Color.white;
+    public Color snake_head_outline = Color.white;
+    public Color snake_body_fill = Color.white;
+    public Color snake_body_outline = Color.white;
     public bool is_food_sprite;
     public bool is_snake_sprite;
+
+    // Sprites
+
+    public Sprite head_col_sprite;
+    public Sprite body_col_sprite;
+    public Sprite food_col_sprite;
+    
+    public Sprite head_sprite_sprite;
+    public Sprite body_sprite_sprite;
+    public Sprite food_sprite_sprite;
+
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -40,6 +53,7 @@ public class DataManagerScript : MonoBehaviour
             return;
         }
         _instance = this;
+        PullSaveData();
         is_initialised = true;
         DontDestroyOnLoad(gameObject);
     }
@@ -48,7 +62,14 @@ private void OnDestroy()
     {
         if (_instance == this) _instance = null;
     }
-
+private void PullSaveData()
+    {
+        
+    }
+public void PushSaveData()
+    {
+        
+    }
 //Give score to add to list, returns whether score is new highscore
 public bool NewScore(int score)
     {

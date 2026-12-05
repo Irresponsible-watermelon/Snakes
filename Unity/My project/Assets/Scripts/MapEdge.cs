@@ -112,4 +112,13 @@ public class MapEdge : MonoBehaviour
           0 + wall_pos_from_cent, 
         };
     }
+    public void RefreshWallColours()
+    {
+        Color colour = DataManagerScript.Instance.wall_colour;
+
+        TopWall.GetComponent<SpriteRenderer>().color = colour;
+        BottomWall.GetComponent<SpriteRenderer>().color = colour;
+        LeftWall.GetComponent<SpriteRenderer>().color = colour;
+        RightWall.GetComponent<SpriteRenderer>().color = colour; 
+    }
 }   

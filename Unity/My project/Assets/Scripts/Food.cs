@@ -83,4 +83,11 @@ public class Food : MonoBehaviour
         }
         else return;
     }
+    public void FoodSpriteRefresh()
+    {
+        if (DataManagerScript.Instance.is_food_sprite && DataManagerScript.Instance.food_sprite_sprite != null)
+            this.GetComponent<SpriteRenderer>().sprite = DataManagerScript.Instance.food_sprite_sprite;
+        else if (!DataManagerScript.Instance.is_food_sprite && DataManagerScript.Instance.food_col_sprite != null)
+            this.GetComponent<SpriteRenderer>().sprite = DataManagerScript.Instance.food_col_sprite;
+    }
 }

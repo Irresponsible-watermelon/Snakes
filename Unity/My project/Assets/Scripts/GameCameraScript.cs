@@ -15,4 +15,8 @@ public class GameCameraScript : MonoBehaviour
         if (camera.orthographicSize != DataManagerScript.Instance.zoom)
             camera.orthographicSize = DataManagerScript.Instance.zoom;
     }
+    public void BackgroundColourRefresh()
+    {
+        camera.backgroundColor = DataManagerScript.Instance.background_colour;
+    }
 }

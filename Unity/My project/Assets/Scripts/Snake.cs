@@ -216,5 +216,34 @@ private List<float> FetchEdges()
     {
         return new List<float>(map_box.GetComponent<MapEdge>().edge_positions);
     } 
+public void BodyTexRefresh()
+    {   
+        Sprite new_sprite = null;
 
+        if (DataManagerScript.Instance.is_snake_sprite && DataManagerScript.Instance.body_sprite_sprite != null)
+            new_sprite = DataManagerScript.Instance.body_sprite_sprite;
+        else if (DataManagerScript.Instance.body_col_sprite != null)
+            new_sprite = DataManagerScript.Instance.body_col_sprite;
+
+        if (new_sprite == null) return;
+
+        body_part_prefab.GetComponent<SpriteRenderer>().sprite = new_sprite;
+
+        for (int i = 1; i > body_parts.Count; i++)
+        {
+            body_parts[i].GetComponent<SpriteRenderer>().sprite = new_sprite;
+        }
+    }
+public void HeadTexRefresh()
+    {
+        Sprite new_sprite = null;
+        if (DataManagerScript.Instance.is_snake_sprite && DataManagerScript.Instance.head_sprite_sprite != null) 
+            new_sprite = DataManagerScript.Instance.head_sprite_sprite;
+        else if (DataManagerScript.Instance.head_col_sprite != null) 
+            new_sprite = DataManagerScript.Instance.head_col_sprite;
+
+        if (new_sprite != null)
+            body_parts[0].GetComponent<SpriteRenderer>().sprite = new_sprite;
+        else return;
+    }
 }

@@ -146,6 +146,8 @@ public class DeathUIScript : MonoBehaviour
             }
         }
 
+        DataManagerScript.Instance.PushSaveData();
+
         high_score_label.text = $"High Score: {DataManagerScript.Instance.ordered_scores[DataManagerScript.Instance.ordered_scores.Count - 1]}";
         game_score_label.text = $"Score: {DataManagerScript.Instance.last_game_score}";
 
