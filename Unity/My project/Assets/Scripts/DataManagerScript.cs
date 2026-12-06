@@ -83,8 +83,8 @@ public class DataManagerScript : MonoBehaviour
     public Color snake_head_outline = Color.white;
     public Color snake_body_fill = Color.black;
     public Color snake_body_outline = Color.white;
-    public bool is_food_sprite;
-    public bool is_snake_sprite;
+    public bool is_food_sprite = true;
+    public bool is_snake_sprite = true;
 
     // Sprites
 
@@ -365,7 +365,7 @@ public bool LoadSpriteFromFilePath(string path, ref Sprite sprite)
             texture,
             new Rect(0, 0, tex_max, tex_max),
             new Vector2(0.5f, 0.5f),
-            tex_max
+            100f
         );
 
         return true;

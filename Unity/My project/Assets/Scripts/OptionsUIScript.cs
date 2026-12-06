@@ -406,7 +406,7 @@ public class OptionsUIScript : MonoBehaviour
             }
 
         has_head_changed = true;
-        SetButtonImage(food_select_button, singleton.head_sprite_sprite);
+        SetButtonImage(head_select_button, singleton.head_sprite_sprite);
         singleton.head_image_path = use_path;
     }
     void OnBodySelectClicked()
@@ -438,7 +438,7 @@ public class OptionsUIScript : MonoBehaviour
             }
 
         has_body_changed = true;
-        SetButtonImage(food_select_button, singleton.body_sprite_sprite);
+        SetButtonImage(body_select_button, singleton.body_sprite_sprite);
         singleton.body_image_path = use_path;
     }
     // Sliders
