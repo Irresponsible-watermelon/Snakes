@@ -646,66 +646,11 @@ public class OptionsUIScript : MonoBehaviour
     }
     void CreateBodySpriteFromColour()
     {
-        singleton.body_col_sprite = CreateSpriteFromColours(snake_body_fill, snake_body_outline);
+        singleton.body_col_sprite = singleton.CreateSpriteFromColours(snake_body_fill, snake_body_outline);
     }
     void CreateHeadSpriteFromColour()
     {
-        singleton.head_col_sprite = CreateSpriteFromColours(snake_head_fill, snake_head_outline);
+        singleton.head_col_sprite = singleton.CreateSpriteFromColours(snake_head_fill, snake_head_outline);
     }
-    void CreateFoodSpriteFromColor()
-    {
-        Texture2D texture = new Texture2D(
-            1, 1, TextureFormat.RGBA32, false
-        );
-        texture.wrapMode = TextureWrapMode.Clamp;
 
-        Color[] pixel = new Color[1];
-        pixel[0] = food_colour;
-
-        texture.SetPixels(pixel);
-        texture.Apply();
-
-        singleton.food_col_sprite = Sprite.Create(
-            texture,
-            new Rect(0, 0, 1, 1),
-            new Vector2(0.5f, 0.5f),
-            2f
-        );
-
-    }
-    Sprite CreateSpriteFromColours(Color fill_col, Color border_col)
-    {
-        int border_width = 4;
-        int sprite_size = 50;
-
-        Texture2D texture = new Texture2D(
-            50, 50, TextureFormat.RGBA32, false
-        );
-
-        texture.wrapMode = TextureWrapMode.Clamp;
-
-        Color[] pixels = new Color[sprite_size * sprite_size];
-
-        for (int y = 0; y < sprite_size; y++)
-        {
-            for (int x = 0; x < sprite_size; x++)
-            {
-                if (x < border_width || x >= (sprite_size - border_width) || y < border_width || y >= (sprite_size - border_width))
-                {
-                    pixels[(y * sprite_size) + x] = border_col;
-                }
-                else
-                    pixels[(y*sprite_size) + x] = fill_col;
-            }
-        }
-        texture.SetPixels(pixels);
-        texture.Apply();
-
-        return Sprite.Create(
-            texture,
-            new Rect(0, 0, sprite_size, sprite_size),
-            new Vector2(0.5f, 0.5f),
-            100f
-        );
-    }
 }
