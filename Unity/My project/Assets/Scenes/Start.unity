@@ -200,7 +200,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.3610699, g: 0, b: 0.69022816, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 1
@@ -388,6 +388,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a0dd119374f4df41a05006e44497790, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  start_cam_obj: {fileID: 926644634}
+  _background_color: {r: 0, g: 0, b: 0, a: 0}
   is_initialised: 0
   difficulty: 3
   zoom: 10
@@ -395,7 +397,6 @@ MonoBehaviour:
   ordered_scores: 
   last_game_score: 0
   cause_of_death: 0
-  background_colour: {r: 0, g: 0.75, b: 1, a: 1}
   wall_colour: {r: 1, g: 1, b: 1, a: 1}
   food_colour: {r: 1, g: 0, b: 0, a: 1}
   snake_head_fill: {r: 1, g: 1, b: 1, a: 1}

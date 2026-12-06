@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -63,6 +64,8 @@ public class DataManagerScript : MonoBehaviour
         Self,
     }
     private static DataManagerScript _instance;
+    [SerializeField] private GameObject start_cam_obj;
+    [SerializeField] private Color _background_color;
     private static string SavePath =>
         Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Assets", "unitydata.json"));
     public static DataManagerScript Instance {get => _instance; private set => _instance = value; }
@@ -76,7 +79,17 @@ public class DataManagerScript : MonoBehaviour
     public autopsy cause_of_death;
 
     // Colours
-    public Color background_colour = Color.deepSkyBlue;
+    public Color background_colour
+    {
+        get => _background_color;
+        set
+        {
+            _background_color = value;
+            if (start_cam_obj != null && start_cam_obj.TryGetComponent(out Camera cam))
+                cam.backgroundColor = value;
+        }
+    }
+
     public Color wall_colour = Color.white;
     public Color food_colour = Color.red;
     public Color snake_head_fill = Color.black;
@@ -116,6 +129,7 @@ public class DataManagerScript : MonoBehaviour
         PullSaveData();
         is_initialised = true;
         DontDestroyOnLoad(gameObject);
+        
     }
 
 private void OnDestroy()
