@@ -64,6 +64,7 @@ public class MapEdge : MonoBehaviour
             EdgePushToMap(edge_positions);
 
             collider.size = new Vector3(saved_grid - 1, saved_grid -1, 0);
+            food_script.OnMapAdjusted();
         }
         else
         {
