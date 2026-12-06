@@ -1,9 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
-using Unity.AppUI.UI;
-using System.IO;
 using SFB;
+using System;
 
 public class OptionsUIScript : MonoBehaviour
 {
@@ -573,6 +572,7 @@ public class OptionsUIScript : MonoBehaviour
         if(target == ColorPickerScript.colourTarget.BACKGROUND && colour != background_colour)
         {
             has_background_changed = true;
+            singleton.custom_start_bg_col = true;
             background_colour = colour;
             SetButtonColour(background_button, background_colour);
         }

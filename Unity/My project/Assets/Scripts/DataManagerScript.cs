@@ -77,6 +77,9 @@ public class DataManagerScript : MonoBehaviour
     public List<int> ordered_scores;
     public int last_game_score;
     public autopsy cause_of_death;
+    private Color def_start_bg_col = new Color(0.4f, 0.4f, 0.7f);
+    public bool custom_start_bg_col = false;
+
 
     // Colours
     public Color background_colour
@@ -84,10 +87,13 @@ public class DataManagerScript : MonoBehaviour
         get => _background_color;
         set
         {
-            _background_color = value;
+            if (custom_start_bg_col)
+                _background_color = value;
+            else
+                _background_color = def_start_bg_col;
             if (start_cam_obj != null && start_cam_obj.TryGetComponent(out Camera cam))
                 cam.backgroundColor = value;
-        }
+        }   
     }
 
     public Color wall_colour = Color.white;
