@@ -399,17 +399,20 @@ MonoBehaviour:
   wall_colour: {r: 1, g: 1, b: 1, a: 1}
   food_colour: {r: 1, g: 0, b: 0, a: 1}
   snake_head_fill: {r: 1, g: 1, b: 1, a: 1}
-  snake_head_outline: {r: 1, g: 1, b: 1, a: 1}
+  snake_head_outline: {r: 0, g: 0, b: 0, a: 1}
   snake_body_fill: {r: 1, g: 1, b: 1, a: 1}
-  snake_body_outline: {r: 1, g: 1, b: 1, a: 1}
-  is_food_sprite: 0
-  is_snake_sprite: 0
+  snake_body_outline: {r: 0, g: 0, b: 0, a: 1}
+  is_food_sprite: 1
+  is_snake_sprite: 1
   head_col_sprite: {fileID: 0}
   body_col_sprite: {fileID: 0}
   food_col_sprite: {fileID: 0}
-  head_sprite_sprite: {fileID: 0}
-  body_sprite_sprite: {fileID: 0}
-  food_sprite_sprite: {fileID: 0}
+  head_sprite_sprite: {fileID: -2670100242169240431, guid: 08eaa79d576905f4099b8c79ca960c48, type: 3}
+  body_sprite_sprite: {fileID: -6199720543617963891, guid: da77eb7c290b21d4b9e793527e29c07e, type: 3}
+  food_sprite_sprite: {fileID: -6203628621422119291, guid: 6d881ca45312f094abf7deea45e3e37c, type: 3}
+  food_image_path: 
+  head_image_path: 
+  body_image_path: 
 --- !u!4 &1051005201
 Transform:
   m_ObjectHideFlags: 0

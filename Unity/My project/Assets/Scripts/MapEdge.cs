@@ -106,10 +106,10 @@ public class MapEdge : MonoBehaviour
     {
         sample_edge_positions = new List<float>
         {
-          0 + wall_pos_from_cent,
-          0 - wall_pos_from_cent,
-          0 - wall_pos_from_cent,
-          0 + wall_pos_from_cent, 
+          0 + (wall_pos_from_cent - 1),
+          0 - (wall_pos_from_cent - 1),
+          0 - (wall_pos_from_cent - 1),
+          0 + (wall_pos_from_cent - 1), 
         };
     }
     public void RefreshWallColours()
