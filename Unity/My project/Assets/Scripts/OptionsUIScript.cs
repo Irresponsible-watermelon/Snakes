@@ -27,6 +27,9 @@ public class OptionsUIScript : MonoBehaviour
     private UnityEngine.UIElements.Button head_fill_button;
     private UnityEngine.UIElements.Button head_outline_button;
     private UnityEngine.UIElements.Button food_select_button;
+    private UnityEngine.UIElements.Button head_select_button;
+    private UnityEngine.UIElements.Button body_select_button;
+
     private UnityEngine.UIElements.SliderInt difficulty_slider;
     private UnityEngine.UIElements.SliderInt grid_input;
     private UnityEngine.UIElements.SliderInt zoom_input;
@@ -114,6 +117,8 @@ public class OptionsUIScript : MonoBehaviour
         FoodButtonReload(root);
         FoodSelectReload(root);
         SnakeSpritedReload(root);
+        HeadSelectReload(root);
+        BodySelectReload(root);
         HeadFillReload(root);
         HeadOutlineReload(root);
         BodyFillReload(root);
@@ -123,6 +128,7 @@ public class OptionsUIScript : MonoBehaviour
     }
 
 // Input registerers
+    // Other
     void CloseReload(VisualElement root)
     {
         close_button = root.Q<UnityEngine.UIElements.Button>("CloseButton");
@@ -142,6 +148,7 @@ public class OptionsUIScript : MonoBehaviour
         alert_button = grid_alert.Q<UnityEngine.UIElements.Button>();
         alert_button.clicked += GridAlertAccept;
     }
+    // Game Settings
     void DifficultyReload(VisualElement root)
     {
         if (difficulty_slider != null)
@@ -173,11 +180,7 @@ public class OptionsUIScript : MonoBehaviour
         grid_input.RegisterValueChangedCallback(OnGridSizeChanged);
         
     }
-    void GridAlertAccept()
-    {
-        grid_alert.SetEnabled(false);
-        grid_alert.visible = false;
-    }
+
     void ZoomReload(VisualElement root)
     {
         if (zoom_input != null)
@@ -216,6 +219,7 @@ public class OptionsUIScript : MonoBehaviour
         SetButtonColour(wall_button, wall_colour);
         wall_button.clicked += OnWallPressed;
     }
+    // Food Setttings
     void FoodSpritedReload(VisualElement root)
     {
         if (food_slider != null)
@@ -249,8 +253,11 @@ public class OptionsUIScript : MonoBehaviour
 
         if (food_select_button == null) return;
 
+        if (singleton.food_sprite_sprite != null)
+            SetButtonImage(food_select_button, singleton.food_sprite_sprite);
         food_select_button.clicked += OnFoodSelectClicked;
     }
+    // Snake settings
     void SnakeSpritedReload(VisualElement root)
     {
         if (body_slider != null)
@@ -265,6 +272,31 @@ public class OptionsUIScript : MonoBehaviour
             body_slider.value = 0;
         body_slider.RegisterValueChangedCallback(OnBodySliderChange);
     }
+    void HeadSelectReload(VisualElement root)
+    {
+        if (head_select_button != null)
+            head_select_button.clicked -= OnHeadSelectClicked;
+        head_select_button = root.Q<UnityEngine.UIElements.Button>("HeadSpriteSelectButton");
+
+        if (head_select_button == null) return;
+
+        if (singleton.head_sprite_sprite != null)
+            SetButtonImage(head_select_button, singleton.head_sprite_sprite);
+        head_select_button.clicked += OnHeadSelectClicked;
+    }
+    void BodySelectReload(VisualElement root)
+    {
+        if (body_select_button != null)
+            body_select_button.clicked -= OnBodySelectClicked;
+        body_select_button = root.Q<UnityEngine.UIElements.Button>("BodySpriteSelectButton");
+
+        if (body_select_button == null) return;
+
+        if (singleton.body_sprite_sprite != null)
+            SetButtonImage(body_select_button, singleton.body_sprite_sprite);
+        body_select_button.clicked += OnBodySelectClicked;
+    }
+    // Snake Colour settins
     void HeadFillReload(VisualElement root)
     {
         if (head_fill_button != null)
@@ -310,12 +342,123 @@ public class OptionsUIScript : MonoBehaviour
         body_outline_button.clicked += OnBodyOutlineClicked;
     }
 
-
     // Input handlers
-    void OnClosePressed()
+
+    // Sprite Buttons
+    void OnFoodSelectClicked()
+    {   
+        var filters = new[]
+        {
+            new ExtensionFilter("Images", "png", "jpg", "jpeg")
+        };
+
+        var paths = StandaloneFileBrowser.OpenFilePanel(
+            "Choose food image",
+            assets_dir + "/Apple sprites",
+            filters,
+            false);
+        
+    
+        if (paths.Length == 0 || string.IsNullOrEmpty(paths[0]))
+            return;
+
+        string use_path = paths[0];
+        bool is_sprite_good = singleton.LoadSpriteFromFilePath(use_path, ref singleton.food_sprite_sprite);
+        
+        if (!is_sprite_good)
+            {
+                grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
+                grid_alert.SetEnabled(true);
+                grid_alert.visible = true;
+                return;
+            }
+
+        has_food_changed = true;
+        SetButtonImage(food_select_button, singleton.food_sprite_sprite);
+        singleton.food_image_path = use_path;
+    }
+    void OnHeadSelectClicked()
     {
-        PushSettings();
-        SceneManager.UnloadSceneAsync("Options");
+        var filters = new[]
+        {
+            new ExtensionFilter("Images", "png", "jpg", "jpeg")
+        };
+
+        var paths = StandaloneFileBrowser.OpenFilePanel(
+            "Choose food image",
+            assets_dir + "/Snake sprites",
+            filters,
+            false);
+        
+    
+        if (paths.Length == 0 || string.IsNullOrEmpty(paths[0]))
+            return;
+
+        string use_path = paths[0];
+        bool is_sprite_good = singleton.LoadSpriteFromFilePath(use_path, ref singleton.head_sprite_sprite);
+        
+        if (!is_sprite_good)
+            {
+                grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
+                grid_alert.SetEnabled(true);
+                grid_alert.visible = true;
+                return;
+            }
+
+        has_head_changed = true;
+        SetButtonImage(food_select_button, singleton.head_sprite_sprite);
+        singleton.head_image_path = use_path;
+    }
+    void OnBodySelectClicked()
+    {
+        var filters = new[]
+        {
+            new ExtensionFilter("Images", "png", "jpg", "jpeg")
+        };
+
+        var paths = StandaloneFileBrowser.OpenFilePanel(
+            "Choose food image",
+            assets_dir + "/Snake sprites",
+            filters,
+            false);
+        
+    
+        if (paths.Length == 0 || string.IsNullOrEmpty(paths[0]))
+            return;
+
+        string use_path = paths[0];
+        bool is_sprite_good = singleton.LoadSpriteFromFilePath(use_path, ref singleton.body_sprite_sprite);
+        
+        if (!is_sprite_good)
+            {
+                grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
+                grid_alert.SetEnabled(true);
+                grid_alert.visible = true;
+                return;
+            }
+
+        has_body_changed = true;
+        SetButtonImage(food_select_button, singleton.body_sprite_sprite);
+        singleton.body_image_path = use_path;
+    }
+    // Sliders
+    void OnBodySliderChange(ChangeEvent<int> eventData)
+    {
+        int i = eventData.newValue;
+
+        if (i == 0)
+            is_snake_sprite = false;
+        else if (i == 1)
+            is_snake_sprite = true;
+    }
+    void OnFoodSliderChange(ChangeEvent<int> eventData)
+    {
+        int i = eventData.newValue;
+
+        if (i == 0)
+            is_food_sprite = false;
+        else if (i == 1)
+            is_food_sprite = true;
     }
     void OnDifficultySliderChanged(ChangeEvent<int> eventData)
     {
@@ -352,102 +495,8 @@ public class OptionsUIScript : MonoBehaviour
         zoom = eventData.newValue;
         GridZoomSync(zoom, false);
     }
-    void OnBackgroundPressed()
-    {
-        colour_picker.OpenColourPicker(background_colour, ColorPickerScript.colourTarget.BACKGROUND);
-    }
-    void OnWallPressed()
-    {
-        colour_picker.OpenColourPicker(wall_colour, ColorPickerScript.colourTarget.GAME_BORDER);
-    }
-    void OnFoodSliderChange(ChangeEvent<int> eventData)
-    {
-        int i = eventData.newValue;
 
-        if (i == 0)
-            is_food_sprite = false;
-        else if (i == 1)
-            is_food_sprite = true;
-    }
-    void OnFoodButtonClicked()
-    {
-        colour_picker.OpenColourPicker(food_colour, ColorPickerScript.colourTarget.FOOD_FILL);
-    }
-    void OnFoodSelectClicked()
-    {   
-        var filters = new[]
-        {
-            new ExtensionFilter("Images", "png", "jpg", "jpeg")
-        };
-
-        var paths = StandaloneFileBrowser.OpenFilePanel(
-            "Choose food image",
-            assets_dir + "/Apple sprites",
-            filters,
-            false);
-
-        Texture2D texture = null;
-        
-        if (paths.Length == 0 || string.IsNullOrEmpty(paths[0]))
-            return;
-
-        try
-        {
-            texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            if (!texture.LoadImage(File.ReadAllBytes(paths[0])))
-            {
-                Destroy(texture);
-                if (grid_alert != null)
-                {
-                    grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
-                    grid_alert.SetEnabled(true);
-                    grid_alert.visible = true;
-                }
-                return;
-            }
-
-            int max_dim = Mathf.Max(texture.width, texture.height);
-            float pixels_per_unit = max_dim / 1;
-
-            singleton.food_sprite_sprite = Sprite.Create(
-                texture,
-                new Rect(0, 0, max_dim, max_dim),
-                new Vector2(0.5f, 0.5f),
-                pixels_per_unit
-            );
-
-            food_script.FoodSpriteRefresh();
-        }
-        catch (IOException)
-        {
-            if (texture != null) Destroy(texture);
-            if (grid_alert != null)
-            {
-                grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
-                grid_alert.SetEnabled(true);
-                grid_alert.visible = true;
-            }
-        }
-        catch (System.UnauthorizedAccessException)
-        {
-            if (texture != null) Destroy(texture);
-            if (grid_alert != null)
-            {
-                grid_alert.text = "Invalid Sprite - Ensure it is a valid image and that the game has access to it";
-                grid_alert.SetEnabled(true);
-                grid_alert.visible = true;
-            }
-        }
-    }
-    void OnBodySliderChange(ChangeEvent<int> eventData)
-    {
-        int i = eventData.newValue;
-
-        if (i == 0)
-            is_snake_sprite = false;
-        else if (i == 1)
-            is_snake_sprite = true;
-    }
+    // Colour Picker Buttons
     void OnHeadFillClicked()
     {
         colour_picker.OpenColourPicker(snake_head_fill, ColorPickerScript.colourTarget.HEAD_FILL);
@@ -464,12 +513,27 @@ public class OptionsUIScript : MonoBehaviour
     {
         colour_picker.OpenColourPicker(snake_body_outline, ColorPickerScript.colourTarget.BODY_BORDER);
     }
+    void OnBackgroundPressed()
+    {
+        colour_picker.OpenColourPicker(background_colour, ColorPickerScript.colourTarget.BACKGROUND);
+    }
+    void OnWallPressed()
+    {
+        colour_picker.OpenColourPicker(wall_colour, ColorPickerScript.colourTarget.GAME_BORDER);
+    }
+
+    void OnFoodButtonClicked()
+    {
+        colour_picker.OpenColourPicker(food_colour, ColorPickerScript.colourTarget.FOOD_FILL);
+    }
+
+    // Other Inputs
 
     void OnApplyPressed()
     {
         if (has_food_changed)
         {
-            CreateFoodSpriteFromColor();
+            singleton.CreateSpriteFromColours(food_colour, food_colour);
         }
         if (has_head_changed)
         {
@@ -490,7 +554,20 @@ public class OptionsUIScript : MonoBehaviour
         }
     }
 
-    // Other functions
+    void OnClosePressed()
+    {
+        PushSettings();
+        SceneManager.UnloadSceneAsync("Options");
+    }
+
+        void GridAlertAccept()
+    {
+        grid_alert.SetEnabled(false);
+        grid_alert.visible = false;
+    }
+
+
+// Utility Functions
     void OnColourInvoked(Color colour, ColorPickerScript.colourTarget target)
     {
         if(target == ColorPickerScript.colourTarget.BACKGROUND && colour != background_colour)
@@ -643,6 +720,15 @@ public class OptionsUIScript : MonoBehaviour
     void SetButtonColour(UnityEngine.UIElements.Button button, Color color)
     {
         button.style.backgroundColor = color;
+    }
+    void SetButtonImage(UnityEngine.UIElements.Button button, Sprite sprite)
+    {
+        if(button != null & sprite != null)
+        {
+            button.style.backgroundImage = new StyleBackground(sprite);
+
+            button.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+        }
     }
     void CreateBodySpriteFromColour()
     {
